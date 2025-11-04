@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Budget Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Startup Budget Planner</h1>
+      <p class="subtitle">Estimate your total startup costs quickly and clearly.</p>
+    </header>
+
+    <section class="card">
+      <div class="period-toggle">
+        <button type="button" id="monthly-btn" class="toggle-btn active">Monthly</button>
+        <button type="button" id="annual-btn" class="toggle-btn">Annual</button>
+      </div>
+
+      <form id="budget-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="rent">Office Rent</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input id="rent" name="rent" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="equipment">Equipment</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input id="equipment" name="equipment" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="marketing">Marketing</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input id="marketing" name="marketing" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="salaries">Salaries</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input id="salaries" name="salaries" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="misc">Miscellaneous</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input id="misc" name="misc" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="calculate" class="btn primary">Calculate Total</button>
+          <button type="reset" id="reset" class="btn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <div class="result-card">
+        <h2 id="result-title">Total Monthly Budget</h2>
+        <p id="total" class="total-amount">$0.00</p>
+        <p id="period-note" class="period-note"></p>
+      </div>
+      <p id="tip" class="tip"></p>
+    </section>
+
+    <footer class="footer">
+      <p>Made for small businesses and students. No data is stored.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
